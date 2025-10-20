@@ -1,0 +1,82 @@
+/* 화면 전체 정중앙에 고정 */
+.gamewrap {
+    width: 98vw;
+    height: 98vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative; /* 가상요소를 깔기 위해 */
+    overflow: hidden; /* 블러 경계 깜빡임 방지 */
+}
+/* 배경 전용 레이어: 캔버스 아래에 깔리고, 여기만 blur 됨 */
+.gamewrap::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0; /* 캔버스보다 아래 */
+    background-image: url("./images/background.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    filter: blur(8px); /* 흐림 정도 조절 */
+    transform: scale(1.06); /* 블러로 생기는 가장자리 잘림 보정 */
+}
+
+canvas {
+    /* 실제 캔버스 크기는 App.jsx에서 400x700으로 스케일 처리 */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    background: #000;
+    position: relative;
+    z-index: 1; /* 배경(::before) 위에 표시 */
+}
+
+/* 접근성용 숨김 */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+/* 오버레이 */
+.gameover-overlay {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    backdrop-filter: blur(2px);
+    z-index: 2; /* 캔버스보다 위 */
+}
+
+.gameover-card {
+    display: grid;
+    gap: 12px;
+    place-items: center;
+    padding: 16px 20px;
+    border-radius: 16px;
+    background: rgba(0, 0, 0, 0.65);
+    color: #fff;
+}
+.gameover-img {
+    width: 300px;
+    height: auto;
+    display: block;
+}
+.gameover-score {
+    font: 600 18px/1.2 Arial, sans-serif;
+}
+.gameover-btn {
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: all 0.5s;
+}
+.gameover-btn:hover {
+    transform: scale(1.05);
+}
